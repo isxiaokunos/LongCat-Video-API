@@ -1,0 +1,21 @@
+# Install CUDA PyTorch/torchvision/torchaudio and FlashAttention first; see README.
+# Runtime requirements for Avatar 1.6 API (without upstream UI/build-only packages).
+numpy==1.26.4
+transformers==4.41.0
+diffusers==0.35.1
+accelerate>=0.30,<2
+sentencepiece>=0.2,<0.3
+protobuf>=4.25,<6
+safetensors>=0.4.3,<1
+huggingface_hub>=0.34,<1.0
+loguru==0.7.2
+einops==0.8.0
+ftfy==6.2.0
+psutil==6.0.0
+av==12.0.0
+opencv-python==4.9.0.80
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+Pillow>=10,<12
+-r requirements_avatar_uv.txt
+-r api_service/requirements_api.txt

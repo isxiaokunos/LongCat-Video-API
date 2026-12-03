@@ -1,0 +1,29 @@
+*.mp4
+*.DS_Store
+weights/
+__pycache__/
+
+# Local jobs, logs, archives and generated deployment bundles.
+/api_data/
+/logs/
+/old/
+/audio_temp_file/
+/*.zip
+/.pytest_cache/
+
+# Local configuration, secrets, generated media and downloaded installers.
+/output/
+/.venv/
+/.env
+/.env.*
+!/.env.example
+/longcat.local.sh
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite3*
+*.log
+*.bak
+*.zip.sha256
+*.exe
