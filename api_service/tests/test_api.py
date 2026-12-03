@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import io
-import os
 import sys
 import tempfile
 import time
@@ -22,14 +21,14 @@ def test_fake_inference_api(monkeypatch):
         (project / 'weights' / 'LongCat-Video-Avatar-1.6').mkdir(parents=True)
         for name in ('run_demo_avatar_single_audio_to_video.py', 'run_demo_avatar_multi_audio_to_video.py'):
             (project / name).write_text('# mock upstream source\n')
-        os.environ['LONGCAT_PROJECT_DIR'] = str(project)
-        os.environ['LONGCAT_DATA_DIR'] = str(project / 'api_data')
-        os.environ.pop('LONGCAT_API_KEY', None)  # unauthenticated API must work without env var
-        os.environ['LONGCAT_GPU'] = '6'
-        os.environ['LONGCAT_EXECUTION_MODE'] = 'isolated'
-
-        # import only AFTER setting env, to configure paths for the test process
         from avatar_api import app as api
+        # Other test modules can import the API during collection. Configure
+        # this integration explicitly instead of relying on import order.
+        monkeypatch.delenv('LONGCAT_API_KEY', raising=False)
+        monkeypatch.setattr(api, 'CFG', api.Settings(
+            project=project, data_dir=project / 'api_data', gpu='0', execution_mode='isolated'))
+        monkeypatch.setattr(api, 'DB_PATH', project / 'api_data/jobs.sqlite3')
+        monkeypatch.setattr(api, 'WORKER', api.Worker())
 
         fake = project / 'fake_infer.py'
         fake.write_text('''\
